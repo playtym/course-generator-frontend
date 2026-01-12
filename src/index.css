@@ -1,0 +1,92 @@
+/* src/index.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    @apply antialiased;
+    background-color: #030712; /* Richer dark background */
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%); 
+    color: #e5e7eb;
+    min-height: 100vh;
+  }
+
+  /* Thin, modern scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent; 
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-800 rounded-full hover:bg-gray-700 transition-colors;
+  }
+
+  * {
+    @apply border-dark-border;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-gray-100;
+  }
+
+  p {
+    @apply text-gray-300;
+  }
+}
+
+/* Custom animations */
+@layer utilities {
+  @keyframes indeterminate {
+    0% {
+      transform: translateX(-100%);
+      width: 30%;
+    }
+
+    50% {
+      width: 50%;
+    }
+
+    100% {
+      transform: translateX(400%);
+      width: 30%;
+    }
+  }
+
+  .animate-indeterminate {
+    animation: indeterminate 1.5s ease-in-out infinite;
+  }
+
+  /* Slide-in animation for feedback panel */
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+}
+
+/* Mermaid styling is handled by MermaidDiagram.jsx via JS post-processing */

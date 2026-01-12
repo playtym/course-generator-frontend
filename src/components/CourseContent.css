@@ -1,0 +1,29 @@
+/* Course Content Wrapper - Light theme overrides */
+
+/* Override global dark theme styles for course content area */
+/* Note: h2 is excluded as it's used for section titles with custom colors */
+.course-content-wrapper h1,
+.course-content-wrapper h3 {
+  color: inherit !important;
+}
+
+.course-content-wrapper p {
+  color: #374151 !important; /* gray-700 for readability */
+}
+
+.course-content-wrapper ul,
+.course-content-wrapper ol,
+.course-content-wrapper li {
+  color: #374151 !important; /* gray-700 */
+}
+
+/* Ensure strong contrast for text */
+.course-content-wrapper {
+  color: #1f2937; /* gray-800 as base */
+  font-family: 'Playfair Display', serif;
+}
+
+/* Fix for any inherited light text colors */
+.course-content-wrapper * {
+  border-color: #e5e7eb; /* gray-200 for borders */
+}

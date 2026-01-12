@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/deepcoach-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepCoach - AI-Powered Learning</title>
+    <meta name="description" content="Create personalized learning courses with AI. Get customized content tailored to your goals and experience level." />
+    
+    <!-- Preconnect to external fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon and app icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    
+    <!-- Meta tags for social sharing -->
+    <meta property="og:title" content="DeepCoach - AI-Powered Learning">
+    <meta property="og:description" content="Create personalized learning courses with AI">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Performance and SEO -->
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#030712">
+
+    <!-- Google Sign-In Library -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+      body {
+        margin: 0;
+        background-color: #030712; /* Match the new dark theme immediately */
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      .initial-loader {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+      }
+      .loader-logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+        margin-bottom: 24px;
+        animation: pulse 2s infinite ease-in-out;
+      }
+      .loader-text {
+        font-size: 14px;
+        color: #475569;
+        letter-spacing: 0.05em;
+        animation: fade 1.5s infinite alternate;
+      }
+      @keyframes pulse {
+        0% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+        50% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 20px rgba(14, 165, 233, 0); }
+        100% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+      }
+      @keyframes fade {
+        from { opacity: 0.4; }
+        to { opacity: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="initial-loader">
+        <div class="loader-logo"></div>
+        <div class="loader-text">INITIALIZING INTELLIGENCE</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
