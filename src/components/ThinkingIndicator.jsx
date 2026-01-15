@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Card } from './ui';
-import { Brain, Search, Lightbulb, Cog } from 'lucide-react';
+import { Brain, Search, Lightbulb, Cog, Terminal, CheckCircle2 } from 'lucide-react';
 import { getAgentProgress } from '../services/api';
 
 const ThinkingIndicator = ({
@@ -42,16 +42,16 @@ const ThinkingIndicator = ({
         
         {/* Visual Pulse */}
         <div className="relative mb-8">
-            <div className="absolute inset-0 bg-primary-500 blur-3xl opacity-20 animate-pulse"></div>
-            <div className="w-24 h-24 rounded-full border border-primary-500/30 bg-black/50 backdrop-blur-xl flex items-center justify-center relative z-10 shadow-[0_0_30px_rgba(14,165,233,0.3)]">
-                 <div className="absolute inset-2 border border-secondary-500/30 rounded-full animate-spin-slow"></div>
-                 <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-primary-500/10 to-transparent animate-spin"></div>
-                 <Brain className="w-10 h-10 text-primary-400 animate-pulse" />
+            <div className="absolute inset-0 bg-orange-500 blur-3xl opacity-20 animate-pulse"></div>
+            <div className="w-24 h-24 rounded-full border border-orange-500/30 bg-black/50 backdrop-blur-xl flex items-center justify-center relative z-10 shadow-[0_0_30px_rgba(249,115,22,0.3)]">
+                 <div className="absolute inset-2 border border-amber-500/30 rounded-full animate-spin-slow"></div>
+                 <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-orange-500/10 to-transparent animate-spin"></div>
+                 <Brain className="w-10 h-10 text-orange-400 animate-pulse" />
             </div>
             
             {/* Orbiting particles */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 animate-spin-slow opacity-30">
-                <div className="absolute top-0 left-1/2 w-2 h-2 bg-secondary-400 rounded-full blur-[1px]"></div>
+                <div className="absolute top-0 left-1/2 w-2 h-2 bg-amber-400 rounded-full blur-[1px]"></div>
             </div>
         </div>
 
@@ -77,7 +77,7 @@ const ThinkingIndicator = ({
             
             <div className="mt-6 space-y-2 h-48 overflow-y-auto flex flex-col-reverse scrollbar-thin scrollbar-thumb-gray-800">
                  {logs.length === 0 && (
-                     <div className="text-primary-400 animate-pulse">Waiting for tasks...</div>
+                     <div className="text-orange-400 animate-pulse">Waiting for tasks...</div>
                  )}
                  {/* Reverse mapping for terminal feel (newest at bottom depending on CSS, but here using flex-col-reverse) */}
                  {[...logs].reverse().map((log) => (
@@ -86,7 +86,7 @@ const ThinkingIndicator = ({
                         <div className="flex-1">
                             <span className="text-gray-300">{log.text}</span>
                         </div>
-                        <CheckCircle2 className="w-3 h-3 text-primary-500 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3 h-3 text-orange-500 shrink-0 mt-0.5" />
                     </div>
                  ))}
             </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Share2, MessageCircle, Heart, X, List } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Share2, MessageCircle, Heart, X, List, Menu } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
@@ -8,11 +8,21 @@ import { getMarkdownComponents } from '../utils/markdownComponents'; // Import t
 import { getSectionTheme } from './ContentCard';
 import { parseMarkdownIntoSections } from '../utils/markdownParser';
 import ContentCard from './ContentCard';
+import QuizComponent from './QuizComponent';
 
-export default function MicroLearningFeed({ content, onComplete, onClose }) {
+export default function MicroLearningFeed({ 
+    content, 
+    onComplete, 
+    onClose,
+    courseOutline,
+    currentBlockData,
+    blockNumber,
+    onNavigate, 
+    courseId
+}) {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [direction, setDirection] = useState(0);
-    const [showTOC, setShowTOC] = useState(false);
+    const [showModuleMenu, setShowModuleMenu] = useState(false);
 
     // Flatten content into slides
     const slides = useMemo(() => {
@@ -21,7 +31,12 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
 
         sections.forEach((section, sIdx) => {
             // 1. Section Cover Slide (Title + Intro)
-            if (section.title || section.intro) {
+            const hasIntro = section.intro && section.intro.trim().length > 0;
+            const hasCards = section.cards && section.cards.length > 0;
+
+            // Only show a specific section slide if there is intro content 
+            // OR if there are no cards (to avoid blank "folder" slides)
+            if (hasIntro || !hasCards) {
                 flatSlides.push({
                     id: `sec-${sIdx}`,
                     type: 'section_intro',
@@ -45,6 +60,17 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
             });
         });
 
+        // Add Quiz Slide if quiz data exists
+        if (currentBlockData?.quiz?.questions?.length > 0) {
+            flatSlides.push({
+                id: 'module-quiz',
+                type: 'quiz_embed',
+                title: 'Knowledge Check',
+                sectionType: 'quiz',
+                theme: getSectionTheme('quiz')
+            });
+        }
+
         // Add a "Complete" slide if we have content
         if (flatSlides.length > 0) {
             flatSlides.push({
@@ -57,7 +83,7 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
         }
 
         return flatSlides;
-    }, [content]);
+    }, [content, currentBlockData]);
 
     // Handle navigation
     const paginate = (newDirection) => {
@@ -191,7 +217,12 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
                     {/* Top Meta */}
                     <div className="relative z-10">
                         <div className="flex items-center gap-3 mb-8">
-                            <button onClick={onClose} className="p-2 -ml-2 hover:bg-white/10 rounded-lg transition-colors text-white/50 hover:text-white">
+                             <button onClick={() => setShowModuleMenu(!showModuleMenu)} className="p-2 -ml-2 hover:bg-white/10 rounded-lg transition-colors text-white hover:text-white">
+                                <Menu size={24} />
+                                <span className="sr-only">Menu</span>
+                            </button>
+                            <div className="h-4 w-[1px] bg-white/20" />
+                             <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-lg transition-colors text-white/50 hover:text-white">
                                 <X size={20} />
                                 <span className="sr-only">Exit</span>
                             </button>
@@ -202,7 +233,11 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
                         </div>
 
                          <div className="mb-4 inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-mono text-blue-200 w-fit">
-                            {currentSlide.theme.icon || '📄'} 
+                            {currentSlide.theme.icon && (typeof currentSlide.theme.icon === 'function' || typeof currentSlide.theme.icon === 'object') ? (
+                                <currentSlide.theme.icon size={14} />
+                            ) : (
+                                <span>{currentSlide.theme.icon || '📄'}</span>
+                            )}
                             <span>Slide {currentIndex + 1}/{slides.length}</span>
                         </div>
 
@@ -217,10 +252,11 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
                                 {currentSlide.title || "Untitled Section"}
                             </motion.h1>
                         </AnimatePresence>
+                    </div>
 
-                        {/* Session Map / Outline (Replaces generic text) */}
-                        <div className="mt-8 flex-1 overflow-y-auto pr-2 min-h-0 space-y-3 mask-image-b">
-                             <div className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4 sticky top-0 bg-transparent backdrop-blur-sm py-2 z-10">
+                    {/* Session Map / Outline (Replaces generic text) */}
+                    <div className="mt-8 flex-1 overflow-y-auto pr-2 min-h-0 space-y-3 mask-image-b relative z-10">
+                            <div className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4 sticky top-0 bg-transparent backdrop-blur-sm py-2 z-10">
                                 This Session
                             </div>
                             {slides.map((s, idx) => (
@@ -244,7 +280,6 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
                                 </div>
                             ))}
                         </div>
-                    </div>
 
                     {/* Bottom Nav Controls */}
                     <div className="mt-auto relative z-10 pt-8 border-t border-white/10 flex items-center justify-between">
@@ -264,10 +299,6 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
                                 <ChevronRight size={18} />
                             </button>
                          </div>
-                         
-                         <button onClick={() => setShowTOC(!showTOC)} className="p-4 text-white/40 hover:text-white transition-colors">
-                            <List size={24} />
-                         </button>
                     </div>
                 </div>
 
@@ -286,8 +317,15 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
                         ))}
                     </div>
 
+                    {/* Desktop Content Title */}
+                    <div className="px-12 lg:px-16 pt-8 pb-0">
+                         <h2 className="text-3xl font-bold text-slate-900 leading-tight">
+                            {currentSlide.title || "Untitled Section"}
+                        </h2>
+                    </div>
+
                     {/* Scrollable Content Container */}
-                    <div className="flex-1 overflow-y-auto p-12 lg:p-16">
+                    <div className="flex-1 overflow-y-auto p-12 lg:p-16 pt-8">
                          <AnimatePresence mode="wait" initial={false}>
                             <motion.div
                                 key={currentIndex}
@@ -298,7 +336,14 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
                                 transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                 className="min-h-full"
                             >
-                                <SlideRenderer slide={currentSlide} isDesktop={true} />
+                                <SlideRenderer 
+                                    slide={currentSlide} 
+                                    isDesktop={true} 
+                                    quizData={currentSlide.type === 'quiz_embed' ? currentBlockData?.quiz : null}
+                                    courseId={courseId}
+                                    blockNumber={blockNumber}
+                                    onQuizComplete={onComplete}
+                                />
                             </motion.div>
                         </AnimatePresence>
                     </div>
@@ -310,38 +355,48 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
                 </div>
             </div>
 
-             {/* TOC Popover (Desktop) */}
+            {/* Module Switcher Menu (Left Sidebar) */}
             <AnimatePresence>
-                {showTOC && (
+                {showModuleMenu && (
                     <motion.div 
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="fixed left-8 top-1/2 -translate-y-1/2 bg-white rounded-xl shadow-2xl p-4 w-64 z-[60] border border-gray-100"
+                        initial={{ x: -320, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        exit={{ x: -320, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                        className="fixed left-0 top-0 bottom-0 w-80 bg-slate-900 border-r border-slate-800 p-6 z-[100] shadow-2xl flex flex-col"
                     >
-                         <div className="flex justify-between items-center mb-4 pb-2 border-b border-gray-100">
-                             <span className="text-xs font-bold text-gray-400 uppercase">Jump to section</span>
-                             <button onClick={() => setShowTOC(false)}><X size={14} className="text-gray-400" /></button>
-                         </div>
-                        <div className="max-h-[60vh] overflow-y-auto space-y-1 pr-2">
-                             {slides.map((s, idx) => (
-                                <button 
-                                    key={s.id}
-                                    onClick={() => {
-                                        setDirection(idx > currentIndex ? 1 : -1);
-                                        setCurrentIndex(idx);
-                                        setShowTOC(false);
-                                    }}
-                                    className={`w-full text-left p-2 rounded-lg text-xs font-medium transition-all flex items-center gap-2 ${
-                                        idx === currentIndex 
-                                        ? 'bg-blue-50 text-blue-700' 
-                                        : 'hover:bg-gray-50 text-gray-600'
-                                    }`}
-                                >
-                                    <span>{idx + 1}.</span>
-                                    <span className="truncate">{s.title || 'Untitled'}</span>
-                                </button>
-                            ))}
+                        <div className="flex justify-between items-center mb-8">
+                             <h3 className="text-white font-bold text-xl tracking-tight">Course Modules</h3>
+                             <button onClick={() => setShowModuleMenu(false)} className="p-2 hover:bg-white/10 rounded-full text-white/50 hover:text-white transition-colors">
+                                <X size={20} />
+                             </button>
+                        </div>
+                        
+                        <div className="flex-1 overflow-y-auto space-y-4 pr-2">
+                             {courseOutline && courseOutline.learning_blocks ? (
+                                courseOutline.learning_blocks.map((block, idx) => (
+                                    <div key={idx} className="space-y-2">
+                                        <button 
+                                            onClick={() => {
+                                                if (onNavigate) {
+                                                    onNavigate(idx + 1, 0);
+                                                    setShowModuleMenu(false);
+                                                }
+                                            }}
+                                            className={`w-full text-left p-4 rounded-xl transition-all border ${
+                                                (idx + 1) === blockNumber 
+                                                ? 'bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-900/50' 
+                                                : 'bg-white/5 border-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
+                                            }`}
+                                        >
+                                            <span className="text-xs font-bold uppercase tracking-widest opacity-60 mb-1 block">Module {idx + 1}</span>
+                                            <span className="font-bold leading-tight block">{block.title}</span>
+                                        </button>
+                                    </div>
+                                ))
+                             ) : (
+                                 <div className="text-white/40 italic">No course outline available.</div>
+                             )}
                         </div>
                     </motion.div>
                 )}
@@ -352,7 +407,22 @@ export default function MicroLearningFeed({ content, onComplete, onClose }) {
 }
 
 // Sub-component to render the specific slide content
-function SlideRenderer({ slide, isDesktop, isMobile }) {
+function SlideRenderer({ slide, isDesktop, isMobile, quizData, onQuizComplete, courseId, blockNumber }) {
+    if (slide.type === 'quiz_embed') {
+        return (
+            <div className="h-full w-full flex flex-col">
+                <QuizComponent 
+                    courseId={courseId}
+                    blockNumber={blockNumber}
+                    questions={quizData?.questions || []} 
+                    onQuizComplete={onQuizComplete}
+                    // Hide header since we have our own chrome
+                    hideHeader={true}
+                />
+            </div>
+        );
+    }
+
     if (slide.type === 'completion') {
         return (
             <div className="h-full w-full bg-blue-600 text-white p-8 md:p-24 flex flex-col justify-center items-center text-center">
@@ -386,11 +456,9 @@ function SlideRenderer({ slide, isDesktop, isMobile }) {
     const isDarkMode = bgClass.includes('text-white') || bgClass.includes('bg-slate-900') || bgClass.includes('bg-teal-900') || bgClass.includes('bg-indigo-900');
 
     // Get markdown components for rich content (Code, Mermaid, Tables)
-    // We filter for just the complex ones, leaving basic typography to tailwind prose
+    // Use the full set of components to ensure consistent styling across mobile and desktop
     const components = useMemo(() => {
-        const all = getMarkdownComponents(isDarkMode ? 'text-white' : 'text-slate-700');
-        const { code, img, table, thead, tbody, tr, th, td } = all;
-        return { code, img, table, thead, tbody, tr, th, td };
+        return getMarkdownComponents(isDarkMode ? 'text-white' : 'text-slate-900');
     }, [isDarkMode]);
 
     // DESKTOP RENDERER (Clean Content Only)
@@ -437,7 +505,11 @@ function SlideRenderer({ slide, isDesktop, isMobile }) {
         <div className={`h-full w-full ${bgClass} p-8 pt-24 pb-32 flex flex-col justify-center overflow-y-auto`}>
             
              <div className="flex items-center gap-2 mb-4 uppercase tracking-widest text-xs font-bold opacity-60">
-                <span className="text-2xl">{slide.theme.icon || '📄'}</span>
+                {slide.theme.icon && (typeof slide.theme.icon === 'function' || typeof slide.theme.icon === 'object') ? (
+                    <slide.theme.icon size={24} />
+                ) : (
+                    <span className="text-2xl">{slide.theme.icon || '📄'}</span>
+                )}
                 <span>{isSpecialBranch ? 'Activity Branch' : slide.sectionType}</span>
             </div>
 

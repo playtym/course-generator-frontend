@@ -21,10 +21,10 @@ const CourseCreationCTA = () => {
         {/* Main CTA */}
         <div className="text-center">
           <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
-            What do you want to learn?
+            What does your team need to learn?
           </h2>
           <p className="text-gray-400 text-lg mb-8">
-            Start with a single prompt. Give your personal requirements and let our AI build a tailored course for you.
+            Paste a policy, a playbook, or an email update. We'll turn it into a trackable training module instantly.
           </p>
 
           {/* Input with create button */}
@@ -39,7 +39,7 @@ const CourseCreationCTA = () => {
                 </button>
                 <input
                   type="text"
-                  placeholder="Ask AI to build..."
+                  placeholder="Paste text or upload doc..."
                   onClick={handleCreateCourse}
                   readOnly
                   className="flex-1 bg-transparent text-white placeholder-gray-500 outline-none text-lg cursor-pointer"

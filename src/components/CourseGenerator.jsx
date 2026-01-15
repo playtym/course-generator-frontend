@@ -704,14 +704,19 @@ const CourseGenerator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-dark-bg text-gray-100 flex flex-col relative overflow-hidden selection:bg-primary-500/30">
+    <div className="min-h-screen bg-black text-gray-100 flex flex-col relative overflow-hidden selection:bg-orange-500/30">
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary-900/10 via-dark-bg to-dark-bg"></div>
+          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-900/10 via-black to-black"></div>
       </div>
-       <div className="w-full relative z-50 p-6 flex justify-between items-center opacity-50 hover:opacity-100 transition-opacity">
-           <div className="font-bold tracking-wider text-sm text-gray-500 hover:text-white cursor-default transition-colors">DEEPCOACH AI</div>
+       <div className="w-full relative z-50 p-6 flex justify-between items-center bg-black/50 backdrop-blur-sm border-b border-white/5">
+           <div className="flex items-center gap-2 group cursor-pointer" onClick={() => window.location.href = '/dashboard'}>
+               <div className="w-6 h-6 bg-white rounded flex items-center justify-center">
+                 <span className="text-black font-serif italic text-xs font-bold">D</span>
+               </div>
+               <span className="text-sm font-bold text-white tracking-tight">DeepCoach</span>
+           </div>
            {state.stage !== 'idle' && (
-               <button onClick={handleStartOver} className="text-xs text-gray-500 hover:text-red-400 underline decoration-dotted underline-offset-4 transition-colors">
+               <button onClick={handleStartOver} className="text-xs font-medium text-gray-500 hover:text-red-400 border border-transparent hover:border-red-900/30 px-3 py-1.5 rounded-full transition-all">
                    End Session
                </button>
            )}

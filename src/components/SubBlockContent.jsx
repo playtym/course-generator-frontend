@@ -39,6 +39,9 @@ const SubBlockContent = ({
     courseId,
     blockNumber,
     subBlockIndex,
+    courseOutline,
+    currentBlockData,
+    onNavigate,
     onContentUpdated,
     onEditRequest,
     onEditRequestHandled,
@@ -102,7 +105,10 @@ const SubBlockContent = ({
                     }
                 },
                 {
-                    rootMargin: '-20% 0px -70% 0px',
+                    // Adjusted margin to better detect the last section
+                    // '-10% 0px -40% 0px' creates a trigger zone slightly above the middle
+                    // This ensures the last item triggers even if it doesn't reach the top
+                    rootMargin: '-10% 0px -40% 0px',
                     threshold: 0
                 }
             );
@@ -129,7 +135,18 @@ const SubBlockContent = ({
     };
 
     if (viewMode === 'feed') {
-        return <MicroLearningFeed content={content} onComplete={onFeedComplete} onClose={onCloseFeed} />;
+        return (
+            <MicroLearningFeed 
+                content={content} 
+                onComplete={onFeedComplete} 
+                onClose={onCloseFeed} 
+                courseOutline={courseOutline}
+                currentBlockData={currentBlockData}
+                blockNumber={blockNumber}
+                onNavigate={onNavigate}
+                courseId={courseId}
+            />
+        );
     }
 
     const containerVariants = {
@@ -159,11 +176,11 @@ const SubBlockContent = ({
         <>
             {/* Main layout with progress tracker */}
             <div className="flex gap-6">
-                {/* Course Content Wrapper - Light themed container */}
-                <div className="flex-1 min-w-0 bg-white">
+                {/* Course Content Wrapper - Adaptive Light/Dark themed container */}
+                <div className="flex-1 min-w-0 bg-transparent">
                     <motion.div
                         ref={contentRef}
-                        className="course-content-wrapper max-w-4xl mx-auto prose prose-lg prose-slate prose-headings:font-serif prose-headings:font-bold prose-h2:text-3xl prose-h3:text-xl prose-p:leading-relaxed prose-img:rounded-xl"
+                        className="course-content-wrapper max-w-none mx-auto prose prose-lg dark:prose-invert prose-slate prose-headings:font-sans prose-headings:font-bold prose-headings:tracking-tight prose-p:leading-relaxed prose-img:rounded-xl prose-pre:p-0 prose-pre:bg-transparent prose-pre:m-0"
                         onMouseUp={handleMouseUp}
                         initial="hidden"
                         animate="visible"
@@ -171,26 +188,29 @@ const SubBlockContent = ({
                     >
                         {sections.map((section, sectionIdx) => {
                             const theme = getSectionTheme(section.type);
+                            
+                            // NEVER apply container classes to the outer section wrapper.
+                            // All content (intro or cards) renders directly on the page background.
+                            // This completely eliminates the "Box in Box" issue.
+                            const isMultiCardSection = section.cards.length > 0;
 
                             return (
                                 <motion.div
                                     key={sectionIdx}
                                     ref={el => sectionRefs.current[sectionIdx] = el}
-                                    className={`rounded-xl overflow-hidden mb-8 last:mb-0 transition-all ${theme.containerClasses}`}
+                                    className="mb-10 last:mb-0 transition-all"
                                     variants={itemVariants}
                                 >
                                     {/* Section Header (## header) */}
                                     {section.title && (
-                                        <div className={`px-6 py-4 ${theme.headerClasses}`}>
-                                            <h2 className={`text-2xl font-bold ${theme.textColor} flex items-center gap-3`}>
-                                                {theme.icon && <span className="text-3xl">{theme.icon}</span>}
-                                                {section.title}
-                                            </h2>
-                                        </div>
+                                        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-3 px-1">
+                                            {theme.icon && (typeof theme.icon === 'object' ? <theme.icon size={28} className="text-indigo-500" /> : null)}
+                                            {section.title}
+                                        </h2>
                                     )}
 
-                                    {/* Section Content */}
-                                    <div className="p-6">
+                                    {/* Section Content - No padding wrapper, content flows directly */}
+                                    <div>
                                         {/* Section Intro (content before first ### ) */}
                                         {section.intro && (
                                             <div className="mb-6">
@@ -205,6 +225,7 @@ const SubBlockContent = ({
                                                 title={card.title}
                                                 content={card.content}
                                                 sectionType={card.type && card.type !== 'default' ? card.type : section.type}
+                                                densityLayout={card.densityLayout}
                                             />
                                         ))}
                                     </div>
@@ -214,8 +235,8 @@ const SubBlockContent = ({
                     </motion.div>
                 </div>
 
-                {/* Progress Tracker - Simple dots */}
-                <div className="w-8 flex-shrink-0 hidden lg:block mt-[50vh]">
+                {/* Progress Tracker - Simple dots (Visible in desktop and zen mode) */}
+                <div className={`w-8 flex-shrink-0 mt-[50vh] ${viewMode === 'feed' ? 'hidden' : 'block'}`}>
                     <div className="sticky top-1/2 -translate-y-1/2">
                         <SectionProgressTracker
                             sections={sections}

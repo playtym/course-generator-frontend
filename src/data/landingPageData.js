@@ -1,125 +1,102 @@
 // Landing page data - hardcoded content for dynamic display
 
+// Enterprise/Employee Training Examples
 export const courseExamples = [
   {
     id: 1,
-    title: "Building MCP Servers",
-    creator: "John from Anthropic",
+    title: "SOC2 Security Compliance",
+    creator: "Security Team",
     timeAgo: "2h ago",
-    tags: ["AI", "TypeScript"],
-    description: "Learn to build Model Context Protocol servers from scratch"
+    tags: ["Compliance", "Required"],
+    description: "Annual security awareness training for all employees"
   },
   {
     id: 2,
-    title: "Advanced RAG Techniques",
-    creator: "Sarah from OpenAI",
+    title: "Q4 Sales Playbook",
+    creator: "VP of Sales",
     timeAgo: "4h ago",
-    tags: ["LLMs", "Python"],
-    description: "Master retrieval-augmented generation patterns"
+    tags: ["Sales", "GTM"],
+    description: "New objection handling scripts and competitor battlecards"
   },
   {
     id: 3,
-    title: "React Server Components",
-    creator: "Alex from Vercel",
+    title: "Production Incident Response",
+    creator: "Engineering Lead",
     timeAgo: "5h ago",
-    tags: ["React", "Next.js"],
-    description: "Deep dive into React's new server component architecture"
+    tags: ["Engineering", "SRE"],
+    description: "On-call protocols and incident severity definitions"
   },
   {
     id: 4,
-    title: "Kubernetes Production Patterns",
-    creator: "Maya from Google",
+    title: "Customer Support Voice",
+    creator: "CX Manager",
     timeAgo: "8h ago",
-    tags: ["DevOps", "K8s"],
-    description: "Production-ready Kubernetes deployment strategies"
+    tags: ["Support", "Soft Skills"],
+    description: "Standardizing our tone of voice across all support channels"
   },
   {
     id: 5,
-    title: "Fine-tuning LLMs with LoRA",
-    creator: "David from Meta",
+    title: "Remote Work Policy",
+    creator: "HR Department",
     timeAgo: "1d ago",
-    tags: ["ML", "PyTorch"],
-    description: "Efficient fine-tuning techniques for large language models"
+    tags: ["HR", "Policy"],
+    description: "Guidelines for asynchronous communication and expenses"
   },
   {
     id: 6,
-    title: "Web3 Smart Contracts",
-    creator: "Lisa from Coinbase",
+    title: "Employee Stock Options 101",
+    creator: "Finance Team",
     timeAgo: "1d ago",
-    tags: ["Solidity", "Blockchain"],
-    description: "Build secure smart contracts on Ethereum"
+    tags: ["Finance", "Benefits"],
+    description: "Understanding vesting, exercise windows, and taxes"
   },
   {
     id: 7,
-    title: "System Design Mastery",
-    creator: "James from Netflix",
+    title: "Manager Training: 1:1s",
+    creator: "L&D Team",
     timeAgo: "2d ago",
-    tags: ["Architecture", "Scalability"],
-    description: "Design scalable distributed systems"
+    tags: ["Management", "Leadership"],
+    description: "How to conduct effective weekly 1:1 meetings"
   },
   {
     id: 8,
-    title: "GraphQL Federation",
-    creator: "Emma from Apollo",
+    title: "Design System Guidelines",
+    creator: "Design Lead",
     timeAgo: "3d ago",
-    tags: ["GraphQL", "API"],
-    description: "Build federated GraphQL architectures"
+    tags: ["Design", "Product"],
+    description: "Usage rules for our core component library"
   },
   {
     id: 9,
-    title: "Rust for Systems Programming",
-    creator: "Ryan from Mozilla",
+    title: "Code Review Standards",
+    creator: "CTO",
     timeAgo: "3d ago",
-    tags: ["Rust", "Systems"],
-    description: "Memory-safe systems programming with Rust"
+    tags: ["Engineering", "Quality"],
+    description: "Best practices for submitting and reviewing Pull Requests"
   },
   {
     id: 10,
-    title: "TypeScript Advanced Patterns",
-    creator: "Sophie from Microsoft",
+    title: "Q3 Product Roadmap",
+    creator: "CPO",
     timeAgo: "4d ago",
-    tags: ["TypeScript", "Patterns"],
-    description: "Advanced type system patterns and techniques"
+    tags: ["Product", "Strategy"],
+    description: "Overview of key features shipping this quarter"
   },
   {
     id: 11,
-    title: "Distributed Systems",
-    creator: "Mike from Amazon",
+    title: "GDPR Data Handling",
+    creator: "Legal",
     timeAgo: "5d ago",
-    tags: ["Distributed", "Cloud"],
-    description: "Build reliable distributed systems at scale"
+    tags: ["Compliance", "Legal"],
+    description: "Mandatory training on customer data privacy"
   },
   {
     id: 12,
-    title: "Mobile App Performance",
-    creator: "Nina from Uber",
+    title: "New Hire Onboarding",
+    creator: "People Ops",
     timeAgo: "5d ago",
-    tags: ["Mobile", "Performance"],
-    description: "Optimize mobile applications for speed and efficiency"
-  },
-  {
-    id: 13,
-    title: "AI Prompt Engineering",
-    creator: "Tom from Anthropic",
-    timeAgo: "6d ago",
-    tags: ["AI", "Prompts"],
-    description: "Master the art of effective prompt engineering"
-  },
-  {
-    id: 14,
-    title: "Docker Deep Dive",
-    creator: "Sara from Docker",
-    timeAgo: "1w ago",
-    tags: ["Docker", "Containers"],
-    description: "Containerization best practices and advanced techniques"
-  },
-  {
-    id: 15,
-    title: "PostgreSQL Performance",
-    creator: "Chris from Supabase",
-    timeAgo: "1w ago",
-    tags: ["PostgreSQL", "Database"],
-    description: "Optimize PostgreSQL for high-performance applications"
+    tags: ["Onboarding", "General"],
+    description: "Everything you need to know for your first week"
   }
 ];
 
@@ -127,72 +104,51 @@ export const liveActivity = [
   {
     name: "Priya S.",
     company: "Notion",
-    course: "MCP Servers",
+    course: "Sales Playbook",
     avatar: "PS",
     timeAgo: "3m ago"
   },
   {
     name: "Marcus Chen",
     company: "Rippling",
-    course: "Azure ML Pipeline",
+    course: "SOC2 Compliance",
     avatar: "MC",
     timeAgo: "5m ago"
   },
   {
     name: "Ananya M.",
     company: "Box",
-    course: "PyTorch Lightning",
+    course: "Manager Training",
     avatar: "AM",
     timeAgo: "7m ago"
   },
   {
     name: "Felix K.",
     company: "Figma",
-    course: "Prompt Engineering",
+    course: "Design System",
     avatar: "FK",
     timeAgo: "9m ago"
   },
   {
     name: "Rohan P.",
     company: "Linear",
-    course: "LoRA Fine-tuning",
+    course: "Incident Response",
     avatar: "RP",
     timeAgo: "12m ago"
   },
   {
     name: "Elena V.",
     company: "Notion",
-    course: "Next.js 14 Features",
+    course: "Onboarding",
     avatar: "EV",
     timeAgo: "15m ago"
   },
   {
     name: "Kavya D.",
     company: "Airtable",
-    course: "Claude API Integration",
+    course: "GDPR Training",
     avatar: "KD",
     timeAgo: "18m ago"
-  },
-  {
-    name: "Jasper L.",
-    company: "Rippling",
-    course: "AWS Lambda Patterns",
-    avatar: "JL",
-    timeAgo: "22m ago"
-  },
-  {
-    name: "Ishaan T.",
-    company: "Box",
-    course: "React Patterns",
-    avatar: "IT",
-    timeAgo: "25m ago"
-  },
-  {
-    name: "Zara N.",
-    company: "Linear",
-    course: "System Design",
-    avatar: "ZN",
-    timeAgo: "28m ago"
   }
 ];
 
@@ -207,34 +163,34 @@ export const companies = [
 
 export const testimonials = [
   {
-    quote: "Built a course on LoRA fine-tuning in 12 minutes. Would've taken me days to research and structure this.",
-    author: "Priya S., ML Engineer at Stripe"
+    quote: "We converted our entire Sales Playbook into a certification track in 30 minutes. New hires are ramping 2x faster.",
+    author: "VP of Sales at Rippling"
   },
   {
-    quote: "Better structured than $50 Udemy courses. The AI actually goes deep instead of surface-level.",
-    author: "David K., Engineering Manager"
+    quote: "Finally, a way to verify that our engineers have actually read the compliance policies. The audit logs are a lifesaver.",
+    author: "CISO at Retool"
   },
   {
-    quote: "Finally, courses that match my exact experience level. No more wading through beginner content.",
-    author: "Alex M., Senior Dev"
+    quote: "It turned our messy Google Docs into a clean, professional training portal. The employees actually enjoy doing the compliance training now.",
+    author: "HR Director at Vercel"
   }
 ];
 
 export const valueProps = [
   {
     icon: "⚡",
-    title: "10-Minute Modules",
-    description: "Short, sharp and effective. Each module delivers one key concept in under 10 minutes."
+    title: "Micro-Learning",
+    description: "Short, high-impact modules that employees can complete on their commute. High retention, low friction."
   },
   {
-    icon: "🎓",
-    title: "Instant-Expertise",
-    description: "Share directly with your team in seconds. Measure their performance and completion"
+    icon: "🎯",
+    title: "Role-Based Assignment",
+    description: "Onboard sales fast. Train support on new features. Assign content specifically by team or role."
   },
   {
-    icon: "📈",
-    title: "Idea to course in minutes",
-    description: "Full courses complete with lessons, quizzes and assignments."
+    icon: "🔄",
+    title: "Wiki to Certification",
+    description: "Don't write courses from scratch. Transform your existing notions, docs and videos into trackable certifications."
   }
 ];
 

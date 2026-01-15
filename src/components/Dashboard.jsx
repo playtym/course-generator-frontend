@@ -65,7 +65,11 @@ const Dashboard = ({ onStartNewCourse, onSelectCourse, onViewCourse }) => {
 
   const handleLogout = () => {
     logout();
-    window.location.href = '/login';
+    window.location.href = '/';
+  };
+
+  const handleGoToLanding = () => {
+    window.location.href = '/';
   };
 
   const handleShareCourse = (course) => {
@@ -145,43 +149,49 @@ const Dashboard = ({ onStartNewCourse, onSelectCourse, onViewCourse }) => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-bg text-gray-100">
+    <div className="min-h-screen bg-black text-gray-100 selection:bg-orange-500/30">
       {/* Header */}
-      <div className="sticky top-0 z-50 backdrop-blur-xl bg-dark-bg/60 border-b border-dark-border">
+      <div className="sticky top-0 z-50 backdrop-blur-xl bg-black/60 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2 group cursor-pointer">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-secondary-600 flex items-center justify-center shadow-lg shadow-primary-500/20 group-hover:scale-110 transition-transform">
-                <span className="text-white font-bold text-lg">AI</span>
-              </div>
-              <div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-gray-100 to-gray-400 bg-clip-text text-transparent">DeepCoach</h1>
-              </div>
+            {/* Logo */}
+            <div className="flex items-center gap-2 group cursor-pointer" onClick={() => window.location.href = '/'}>
+               <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
+                 <span className="text-black font-serif italic font-bold">D</span>
+               </div>
+               <span className="text-xl font-bold tracking-tight text-white">DeepCoach</span>
             </div>
             
             <div className="flex items-center gap-4">
+              <button
+                onClick={handleGoToLanding}
+                className="text-sm text-gray-400 hover:text-white transition-colors font-medium hover:bg-white/5 px-3 py-1.5 rounded-full"
+              >
+                Home
+              </button>
               {user && (
                 <span className="text-sm text-gray-400 font-medium hidden sm:block">
                   {user.name}
                 </span>
               )}
-              <div className="h-6 w-px bg-dark-border hidden sm:block"></div>
+              <div className="h-6 w-px bg-white/10 hidden sm:block"></div>
+              
               <button
                 onClick={onStartNewCourse}
-                className="group relative px-5 py-2 overflow-hidden rounded-full bg-primary-600 text-white shadow-lg shadow-primary-500/25 transition-all w-10 h-10 sm:w-auto sm:h-auto flex items-center justify-center sm:block"
+                className="group relative px-5 py-2 bg-white text-black rounded-lg font-bold text-sm hover:bg-gray-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]"
               >
-                <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shimmer" />
-                <span className="relative font-medium flex items-center gap-2">
+                <span className="relative flex items-center gap-2">
                   <span className="sm:hidden text-lg">+</span>
                   <span className="hidden sm:inline">New Course</span>
                 </span>
               </button>
+
               <button
                 onClick={handleLogout}
                 className="p-2 text-gray-400 hover:text-white transition-colors"
                 title="Logout"
               >
-                <div className="w-8 h-8 rounded-full bg-dark-card border border-dark-border flex items-center justify-center hover:bg-dark-elem-hover transition-colors">
+                <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors">
                   <span className="text-xs">Esc</span>
                 </div>
               </button>
@@ -205,23 +215,23 @@ const Dashboard = ({ onStartNewCourse, onSelectCourse, onViewCourse }) => {
         </div>
 
         {courses.length === 0 ? (
-          <div className="relative group rounded-3xl border border-dark-border bg-dark-card/30 backdrop-blur-sm p-12 text-center overflow-hidden">
-             <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-secondary-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div className="relative group rounded-3xl border border-white/10 bg-white/5 backdrop-blur-sm p-12 text-center overflow-hidden">
+             <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-amber-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div className="relative z-10 flex flex-col items-center">
-              <div className="w-20 h-20 rounded-2xl bg-dark-card border border-dark-border flex items-center justify-center mb-6 shadow-2xl shadow-primary-500/10 group-hover:scale-110 transition-transform duration-500">
-                <svg className="w-10 h-10 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="w-20 h-20 rounded-2xl bg-black border border-white/10 flex items-center justify-center mb-6 shadow-2xl shadow-orange-500/10 group-hover:scale-110 transition-transform duration-500">
+                <svg className="w-10 h-10 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">No Generation History</h3>
+              <h3 className="text-xl font-bold text-white mb-2">No Training Modules</h3>
               <p className="text-gray-400 max-w-md mx-auto mb-8 text-sm leading-relaxed">
-                Your creative canvas is empty. Start a new session to generate personalized course content with our AI.
+                Your library is empty. Generate your first compliance or training module with our AI.
               </p>
               <button
                 onClick={onStartNewCourse}
                 className="px-8 py-3 rounded-xl bg-white text-black font-semibold hover:bg-gray-100 transition-all hover:scale-105 active:scale-95 shadow-xl shadow-white/10"
               >
-                Create First Course
+                Create First Module
               </button>
             </div>
           </div>
@@ -230,15 +240,15 @@ const Dashboard = ({ onStartNewCourse, onSelectCourse, onViewCourse }) => {
             {courses.map((course) => (
               <div
                 key={course.course_id}
-                className="group relative bg-dark-card/50 backdrop-blur-md border border-dark-border rounded-2xl hover:border-primary-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary-500/10 flex flex-col h-full overflow-hidden"
+                className="group relative bg-[#111111] border border-white/10 rounded-2xl hover:border-white/30 transition-all duration-300 hover:shadow-2xl hover:shadow-orange-500/5 flex flex-col h-full overflow-hidden"
               >
                  {/* Spotlight Effect */}
-                 <div className="absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0 bg-gradient-to-br from-primary-500/10 via-transparent to-transparent rounded-2xl" />
+                 <div className="absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0 bg-gradient-to-br from-white/10 via-transparent to-transparent rounded-2xl" />
 
                 <div className="relative z-10 p-6 flex flex-col h-full">
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex-1 mr-4">
-                      <h3 className="text-lg font-bold text-white leading-tight group-hover:text-primary-300 transition-colors mb-1 line-clamp-1">
+                      <h3 className="text-lg font-bold text-white leading-tight group-hover:text-orange-200 transition-colors mb-1 line-clamp-1">
                         {course.title || course.topic}
                       </h3>
                       <p className="text-xs text-gray-500 font-mono">
@@ -264,10 +274,10 @@ const Dashboard = ({ onStartNewCourse, onSelectCourse, onViewCourse }) => {
                     {/* Course Details Toggle Button */}
                   <button
                     onClick={() => toggleCourseDetails(course.course_id)}
-                    className="flex items-center gap-1 text-xs text-primary-400 hover:text-primary-300 transition-colors mb-3 group/details w-full hover:bg-primary-500/5 p-1 rounded -ml-1"
+                    className="flex items-center gap-1 text-xs text-gray-500 hover:text-white transition-colors mb-3 group/details w-full hover:bg-white/5 p-1 rounded -ml-1"
                   >
                     <MessageSquare className="w-3 h-3 transition-transform group-hover/details:scale-110" />
-                    <span>{expandedCourseId === course.course_id ? 'Hide Prompt & Context' : 'View Prompt & Context'}</span>
+                    <span>{expandedCourseId === course.course_id ? 'Hide Details' : 'View Details'}</span>
                     {expandedCourseId === course.course_id ? (
                       <ChevronUp className="w-3 h-3 ml-auto" />
                     ) : (

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ReactConfetti from 'react-confetti';
 import { Card, Button } from './ui';
-import { ChevronLeft, ChevronRight, CheckCircle, Circle, Menu, X, Loader2, ClipboardCheck, Eye, EyeOff, Code, Home, Clock, Maximize2, Minimize2, Smartphone, FileText } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CheckCircle, Circle, Menu, X, Loader2, ClipboardCheck, Eye, EyeOff, Code, Home, Clock, Maximize2, Minimize2, Smartphone, FileText, Sun, Moon, Share2, Bookmark, Download, Search, Settings, Zap, BookOpen, GraduationCap } from 'lucide-react';
 import SubBlockContent from './SubBlockContent';
 import QuizComponent from './QuizComponent';
 import ExerciseComponent from './ExerciseComponent';
@@ -29,6 +29,27 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
     const [editTrigger, setEditTrigger] = useState(0); // Increment to trigger edit modal
     const [showConfetti, setShowConfetti] = useState(false);
     const [viewMode, setViewMode] = useState('classic'); // 'classic' | 'feed'
+    
+    // Theme State
+    const [theme, setTheme] = useState(() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+            return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+        }
+        return 'light';
+    });
+
+    useEffect(() => {
+        const root = window.document.documentElement;
+        if (theme === 'dark') {
+            root.classList.add('dark');
+        } else {
+            root.classList.remove('dark');
+        }
+        localStorage.setItem('theme', theme);
+    }, [theme]);
     
     // Bold Idea: Zen Mode
     const [isZenMode, setIsZenMode] = useState(false);
@@ -343,7 +364,7 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
         return (
             <div className="min-h-screen bg-black flex items-center justify-center">
                 <div className="text-center">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
                     <p className="text-gray-400">Loading content...</p>
                 </div>
             </div>
@@ -351,152 +372,142 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
     }
 
     return (
-        <div className="flex flex-col md:flex-row h-screen bg-black">
+        <div className="flex flex-col md:flex-row h-screen bg-slate-50 dark:bg-black">
             {/* Mobile Menu Toggle */}
             <button
-                className="md:hidden fixed top-4 left-4 z-50 p-2 bg-[#111111] border border-gray-800 rounded-lg shadow-xl shadow-black/50"
+                className="md:hidden fixed top-4 left-4 z-50 p-2 bg-white dark:bg-black border border-gray-200 dark:border-white/10 rounded-lg shadow-xl shadow-black/50"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
-                {isMobileMenuOpen ? <X className="w-6 h-6 text-gray-400" /> : <Menu className="w-6 h-6 text-gray-400" />}
+                {isMobileMenuOpen ? <X className="w-6 h-6 text-gray-500 dark:text-gray-400" /> : <Menu className="w-6 h-6 text-gray-500 dark:text-gray-400" />}
             </button>
 
-            {/* Sidebar - DARK THEME */}
+            {/* Sidebar - ARCHITECTURAL OUTLINE */}
             <aside
                 className={`${isMobileMenuOpen ? 'block' : 'hidden'
-                    } ${isZenMode ? 'hidden' : 'md:block'} w-full md:w-80 bg-[#111111] border-r border-gray-800 overflow-y-auto fixed md:relative inset-0 z-40 md:z-0 transition-all duration-300 ease-in-out`}
+                    } ${isZenMode ? 'hidden' : 'md:block'} w-full md:w-80 bg-zinc-50 dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 overflow-y-auto fixed md:relative inset-0 z-40 md:z-0 transition-all duration-300 ease-in-out`}
             >
                 <div className="p-6">
-                    <div className="flex items-center justify-between mb-6">
-                        <h2 className="text-xl font-bold text-gray-100">{courseOutline.title}</h2>
-                        <button
-                            onClick={() => navigate('/dashboard')}
-                            className="p-2 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-lg hover:from-purple-600 hover:to-blue-600 transition-all shadow-lg shadow-purple-500/30"
-                            title="Go to Dashboard"
-                        >
-                            <Home className="w-5 h-5" />
-                        </button>
+                    {/* Brand Header */}
+                    <div className="flex items-center gap-3 mb-8 cursor-pointer group" onClick={() => navigate('/dashboard')}>
+                         <div className="w-8 h-8 bg-zinc-900 dark:bg-white rounded-lg flex items-center justify-center shadow-lg shadow-zinc-500/20">
+                            <span className="text-white dark:text-black font-serif italic text-sm font-bold">D</span>
+                         </div>
+                         <div className="flex flex-col">
+                             <span className="text-sm font-bold text-zinc-900 dark:text-white tracking-tight leading-none group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">DeepCoach</span>
+                             <span className="text-[10px] text-zinc-400 font-medium tracking-wider uppercase">Architect</span>
+                         </div>
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="mb-8">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2 block">Course Structure</span>
+                        <h2 className="text-lg font-bold text-zinc-900 dark:text-white leading-tight">{courseOutline.title}</h2>
+                    </div>
+
+                    <div className="space-y-6 relative ml-1">
+                        {/* Timeline Spine */}
+                        <div className="absolute left-[15px] top-2 bottom-4 w-px bg-zinc-200 dark:bg-zinc-800 z-0" />
+
                         {courseOutline.learning_blocks.map((block, blockIdx) => {
                             const isCurrentBlock = block.block_number === currentBlockNumber;
                             const isCompleted = completedQuizzes.has(block.block_number);
                             const blockStatus = blockStatuses[block.block_number.toString()];
                             const isGenerating = blockStatus && blockStatus.status === 'generating';
-                            const isReady = blockStatus && blockStatus.status === 'completed';
-                            const showPreview = previewVisible.has(block.block_number);
-
+                            
                             return (
-                                <div key={blockIdx}>
-                                    <div className={`rounded-lg border-2 transition-colors ${isCurrentBlock
-                                        ? 'border-blue-500/50 bg-blue-950/30'
-                                        : 'border-transparent'
-                                        }`}>
+                                <div key={blockIdx} className="relative z-10 pl-10 group/block">
+                                    {/* Timeline Node */}
+                                    <button 
+                                        onClick={() => navigateToBlock(block.block_number)}
+                                        className={`absolute left-0 top-1 w-8 h-8 rounded-full border-[3px] flex items-center justify-center transition-all duration-300 z-20 ${
+                                        isCompleted ? 'bg-emerald-500 border-emerald-600 text-white' : 
+                                        isCurrentBlock ? 'bg-indigo-600 border-indigo-700 text-white shadow-lg shadow-indigo-600/30 scale-110' : 
+                                        'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-400 group-hover/block:border-zinc-300 dark:group-hover/block:border-zinc-600'
+                                    }`}>
+                                        {isCompleted ? <CheckCircle size={14} strokeWidth={3} /> : <span className="text-[10px] font-extrabold font-mono">{block.block_number}</span>}
+                                    </button>
+
+                                    <div className={`transition-all duration-300`}>
                                         <button
                                             onClick={() => navigateToBlock(block.block_number)}
-                                            className="w-full text-left p-3 hover:bg-gray-800/50 rounded-lg transition-colors"
+                                            className="w-full text-left focus:outline-none"
                                         >
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex items-center space-x-3 flex-1 min-w-0">
-                                                    {isCompleted ? (
-                                                        <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0" />
-                                                    ) : isGenerating ? (
-                                                        <Loader2 className="w-5 h-5 text-blue-400 animate-spin flex-shrink-0" />
-                                                    ) : isReady ? (
-                                                        <Circle className="w-5 h-5 text-blue-400 fill-current flex-shrink-0" />
-                                                    ) : (
-                                                        <div className="w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center text-xs text-gray-400 flex-shrink-0">
-                                                            {block.block_number}
-                                                        </div>
-                                                    )}
-                                                    <span className={`text-sm font-medium truncate ${isCurrentBlock ? 'text-blue-400' : 'text-gray-300'}`}>
-                                                        {block.title}
+                                            <div className="flex flex-col gap-0.5">
+                                                <div className="flex items-center justify-between">
+                                                     <span className={`text-[10px] font-bold uppercase tracking-widest transition-colors ${isCurrentBlock ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-400'}`}>
+                                                        Module {block.block_number}
                                                     </span>
+                                                    {isGenerating && !block.preview && (
+                                                        <Loader2 className="w-3 h-3 text-indigo-500 animate-spin" />
+                                                    )}
                                                 </div>
-                                                {block.preview && (
-                                                    <button
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            togglePreview(block.block_number);
-                                                        }}
-                                                        className={`p-1 rounded transition-colors flex-shrink-0 ml-2 ${showPreview
-                                                            ? 'text-blue-400 bg-blue-900/30'
-                                                            : 'text-gray-500 hover:text-gray-400 hover:bg-gray-800'
-                                                            }`}
-                                                        title={showPreview ? 'Hide preview' : 'Show preview'}
-                                                    >
-                                                        {showPreview ? (
-                                                            <EyeOff className="w-4 h-4" />
-                                                        ) : (
-                                                            <Eye className="w-4 h-4" />
-                                                        )}
-                                                    </button>
-                                                )}
-                                                {isGenerating && !block.preview && (
-                                                    <span className="text-xs text-gray-500 flex-shrink-0 ml-2">Generating...</span>
-                                                )}
+                                                <span className={`text-sm font-semibold leading-snug transition-colors ${isCurrentBlock ? 'text-zinc-900 dark:text-white' : 'text-zinc-600 dark:text-zinc-400 group-hover/block:text-zinc-900 dark:group-hover/block:text-zinc-200'}`}>
+                                                    {block.title}
+                                                </span>
                                             </div>
                                         </button>
 
                                         {/* Preview Section */}
-                                        {showPreview && block.preview && (
-                                            <div className="px-3 pb-3">
-                                                <div className="p-2 bg-blue-950/20 border border-blue-800/30 rounded text-xs text-gray-400 leading-relaxed">
-                                                    {block.preview}
-                                                </div>
-                                            </div>
+                                        {block.preview && (
+                                           <div className={`mt-2 text-xs text-zinc-400 border-l-2 pl-3 ml-0 border-zinc-100 dark:border-white/10 ${isCurrentBlock ? 'block' : 'hidden md:block'}`}>
+                                               {block.preview}
+                                           </div>
                                         )}
 
-                                        {/* Sub-blocks */}
+                                        {/* Sub-blocks (Architectural List) */}
                                         {isCurrentBlock && block.sub_blocks && (
-                                            <div className="ml-8 pb-2 px-3 space-y-1">
+                                            <div className="mt-3 space-y-1 relative">
                                                 {block.sub_blocks.map((subBlock, subIdx) => (
                                                     <button
                                                         key={subIdx}
                                                         onClick={() => navigateToSubBlock(block.block_number, subIdx)}
-                                                        className={`w-full text-left p-2 rounded text-xs flex items-center space-x-2 ${currentSubBlockIndex === subIdx && !showQuiz
-                                                            ? 'bg-blue-950/40 text-blue-300'
-                                                            : 'text-gray-400 hover:bg-gray-800'
+                                                        className={`w-full text-left py-2 px-3 rounded-lg text-xs transition-all flex items-center justify-between group/sub ${currentSubBlockIndex === subIdx && !showQuiz
+                                                            ? 'bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white font-medium shadow-sm ring-1 ring-black/5 dark:ring-white/10'
+                                                            : 'text-zinc-500 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-white/5'
                                                             }`}
                                                     >
-                                                        <Circle className="w-2 h-2 fill-current flex-shrink-0" />
-                                                        <span className="truncate">{subBlock}</span>
+                                                        <span className="truncate pr-2">{subBlock}</span>
+                                                        {currentSubBlockIndex === subIdx && !showQuiz && (
+                                                            <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.5)]" />
+                                                        )}
                                                     </button>
                                                 ))}
 
-                                                {/* Quiz Button */}
-                                                <button
-                                                    onClick={() => {
-                                                        setCurrentBlockNumber(block.block_number);
-                                                        setShowQuiz(true);
-                                                        setShowExercise(false);
-                                                    }}
-                                                    className={`w-full text-left p-2 rounded text-xs flex items-center space-x-2 ${showQuiz
-                                                        ? 'bg-green-950/30 text-green-400 font-medium'
-                                                        : 'text-gray-400 hover:bg-gray-800'
-                                                        }`}
-                                                >
-                                                    <ClipboardCheck className="w-3 h-3" />
-                                                    <span>Quiz</span>
-                                                </button>
-
-                                                {/* Exercise Button - Only for technical courses */}
-                                                {isTechnicalCourse && (
-                                                    <button
+                                                {/* Module Actions */}
+                                                <div className="pt-3 mt-2 flex gap-2">
+                                                     <button
                                                         onClick={() => {
                                                             setCurrentBlockNumber(block.block_number);
-                                                            setShowExercise(true);
-                                                            setShowQuiz(false);
+                                                            setShowQuiz(true);
+                                                            setShowExercise(false);
                                                         }}
-                                                        className={`w-full text-left p-2 rounded text-xs flex items-center space-x-2 ${showExercise
-                                                            ? 'bg-blue-950/30 text-blue-400 font-medium'
-                                                            : 'text-gray-400 hover:bg-gray-800'
+                                                        className={`flex-1 py-1.5 px-2 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-wider rounded-md border transition-all ${
+                                                            showQuiz 
+                                                            ? 'bg-emerald-500 border-emerald-600 text-white shadow-sm' 
+                                                            : 'bg-transparent border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900'
+                                                        }`}
+                                                     >
+                                                         <ClipboardCheck size={12} />
+                                                         <span>Quiz</span>
+                                                     </button>
+                                                     
+                                                     {isTechnicalCourse && (
+                                                         <button
+                                                            onClick={() => {
+                                                                setCurrentBlockNumber(block.block_number);
+                                                                setShowExercise(true);
+                                                                setShowQuiz(false);
+                                                            }}
+                                                            className={`flex-1 py-1.5 px-2 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-wider rounded-md border transition-all ${
+                                                                showExercise 
+                                                                ? 'bg-indigo-600 border-indigo-700 text-white shadow-sm' 
+                                                                : 'bg-transparent border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900'
                                                             }`}
-                                                    >
-                                                        <Code className="w-3 h-3" />
-                                                        <span>Exercise</span>
-                                                    </button>
-                                                )}
+                                                         >
+                                                             <Code size={12} />
+                                                             <span>Lab</span>
+                                                         </button>
+                                                     )}
+                                                </div>
                                             </div>
                                         )}
                                     </div>
@@ -507,46 +518,88 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
                 </div>
             </aside>
 
-            {/* Main Content - LIGHT READING PANE */}
-            <main className={`flex-1 overflow-y-auto ${showExercise ? 'p-0' : 'p-4 md:p-12'} bg-white ${coachPanel ? 'md:mr-96' : ''}`}>
+            {/* Main Content - ADAPTIVE READING PANE */}
+            <main className={`flex-1 overflow-y-auto bg-zinc-50 dark:bg-[#0A0A0A] ${coachPanel ? 'md:mr-96' : ''} ${isZenMode ? '!p-0 w-full h-full fixed inset-0 z-[100] bg-white dark:bg-[#050505]' : ''}`}>
                 
-                {/* Minimal Header */}
-                {!showExercise && courseOutline && (
-                    <div className="max-w-4xl mx-auto mb-10 border-b border-gray-100 pb-6">
-                        <div className="flex items-center justify-between mb-2">
-                             <div className="flex items-center space-x-2 text-sm text-gray-400 uppercase tracking-widest">
-                                <span>Module {currentBlockNumber}</span>
-                                <span>•</span>
-                                <span>{currentBlock?.title || 'Loading...'}</span>
+                {/* HUD: Heads-Up Display for Course Status (Sticky) */}
+                {!showExercise && (
+                     <div className={`sticky top-0 z-30 flex items-center justify-between px-4 md:px-8 py-3 bg-white/80 dark:bg-[#0A0A0A]/80 backdrop-blur-md border-b border-gray-200 dark:border-white/5 ${isZenMode ? 'fixed w-full' : ''}`}>
+                        <div className="flex items-center gap-4">
+                             <div className="flex flex-col">
+                                 <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Current Focus</span>
+                                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{currentSubBlock?.title || 'Overview'}</span>
                              </div>
+                             <div className="h-8 w-px bg-gray-200 dark:bg-white/10 mx-2" />
+                             <div className="flex items-center gap-2 text-xs text-gray-500">
+                                 <Clock size={12} />
+                                 <span>{readingTime} min remaining</span>
+                             </div>
+                        </div>
 
-                             {/* Header Actions */}
-                             <div className="flex items-center space-x-4">
-                                <div className="flex items-center text-gray-400 text-sm font-medium">
-                                    <Clock className="w-4 h-4 mr-1.5" />
-                                    <span>{readingTime} min read</span>
-                                </div>
+                        <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => setViewMode(viewMode === 'classic' ? 'feed' : 'classic')}
-                                    className="p-2 text-gray-400 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 rounded-full transition-colors hidden md:block"
-                                    title={viewMode === 'classic' ? "Switch to Micro-Learning Mode" : "Switch to Reader Mode"}
+                                    className={`p-2 rounded-lg transition-colors border ${viewMode === 'feed' ? 'bg-orange-50 border-orange-200 text-orange-600' : 'bg-transparent border-transparent text-gray-400 hover:text-gray-600'}`}
+                                    title="Micro-Learning Feed"
                                 >
-                                    {viewMode === 'classic' ? <Smartphone className="w-4 h-4" /> : <FileText className="w-4 h-4" />}
+                                   <Smartphone size={16} />
+                                </button>
+                                <button
+                                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                                    className="p-2 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                                >
+                                    {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
                                 </button>
                                 <button
                                     onClick={() => setIsZenMode(!isZenMode)}
-                                    className="p-2 text-gray-400 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 rounded-full transition-colors"
-                                    title={isZenMode ? "Exit Zen Mode" : "Enter Zen Mode"}
+                                    className="p-2 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                                    title="Enter Focus Mode"
                                 >
-                                    {isZenMode ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                                    <Maximize2 size={16} />
                                 </button>
-                             </div>
                         </div>
-                        <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 leading-tight">
-                            {showQuiz ? 'Knowledge Check' : (currentSubBlock?.title || currentBlock?.title)}
-                        </h1>
+                     </div>
+                )}
+
+
+                {/* Cinematic Header (Hero Banner) - Replaces Standard H1 */}
+                {!showExercise && courseOutline && (
+                    <div className="relative w-full h-64 md:h-80 bg-black overflow-hidden group">
+                        {/* Dynamic Abstract Background based on Block Number */}
+                        <div className={`absolute inset-0 bg-gradient-to-br from-indigo-900 via-purple-900 to-black opacity-60 mix-blend-multiply`} />
+                        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
+                        
+                        {/* Decorative Geometry */}
+                        <div className="absolute right-0 top-0 w-1/2 h-full opacity-30">
+                             <div className="absolute right-10 top-10 w-64 h-64 rounded-full border border-white/10 blur-xl animate-pulse" />
+                             <div className="absolute right-32 top-32 w-32 h-32 rounded-full bg-orange-500/20 blur-3xl" />
+                        </div>
+
+                        <div className={`${isZenMode ? 'max-w-4xl' : 'max-w-5xl'} mx-auto h-full flex flex-col justify-end pb-12 px-8 relative z-10`}>
+                             <div className="flex items-center gap-3 mb-4 opacity-0 translate-y-4 animate-fade-in" style={{animationDelay: '0.1s', animationFillMode: 'forwards'}}>
+                                  <span className="px-2 py-1 rounded border border-white/20 bg-white/10 text-xs font-bold text-white uppercase tracking-widest backdrop-blur-sm">
+                                      Module {currentBlockNumber}
+                                  </span>
+                                  {isTechnicalCourse && (
+                                     <span className="flex items-center gap-1.5 px-2 py-1 rounded border border-orange-500/30 bg-orange-500/10 text-xs font-bold text-orange-400 uppercase tracking-widest backdrop-blur-sm">
+                                         <Code size={12} /> Technical Lab
+                                     </span>
+                                  )}
+                             </div>
+                             
+                             <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight leading-tight mb-2 opacity-0 translate-y-4 animate-fade-in" style={{animationDelay: '0.2s', animationFillMode: 'forwards'}}>
+                                {showQuiz ? 'Knowledge Check' : (currentSubBlock?.title || currentBlock?.title)}
+                             </h1>
+                             
+                             <p className="text-lg text-gray-300 max-w-2xl font-light leading-relaxed opacity-0 translate-y-4 animate-fade-in" style={{animationDelay: '0.3s', animationFillMode: 'forwards'}}>
+                                 {currentBlock?.title && !currentSubBlock?.title ? "Master the core concepts and build your foundation." : "Deep dive into specific implementation details."}
+                             </p>
+                        </div>
                     </div>
                 )}
+
+                {/* Main Reading Area */}
+                <div className={`${isZenMode ? 'max-w-3xl' : 'max-w-4xl'} mx-auto p-4 md:p-12 transition-all duration-500`}>
 
                 {/* Course Banner - only show if banner URL exists and not in exercise mode */}
                 {bannerImageUrl && !showExercise && (
@@ -562,7 +615,7 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
                         onBack={() => setShowExercise(false)}
                     />
                 ) : (
-                <div className="max-w-6xl mx-auto">
+                <div className="">
                     {showQuiz ? (
                         <QuizComponent
                             courseId={courseId}
@@ -574,18 +627,21 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
                     ) : (
                         <>
                             {/* Content Area - No outer box */}
-                            <div className="mb-6">
+                            <div className="mb-6 min-h-[50vh]">
                                 {isBlockGenerating && totalSubBlocks === 0 ? (
-                                    <div className="text-center py-12">
-                                        <Loader2 className="w-12 h-12 text-blue-500 mx-auto mb-4 animate-spin" />
-                                        <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                                            Module {currentBlockNumber} is Being Generated
+                                    <div className="flex flex-col items-center justify-center py-20 border border-dashed border-gray-200 dark:border-white/10 rounded-2xl bg-gray-50/50 dark:bg-white/5">
+                                        <div className="relative w-16 h-16 mb-6">
+                                            <div className="absolute inset-0 border-4 border-gray-200 dark:border-white/10 rounded-full"></div>
+                                            <div className="absolute inset-0 border-4 border-t-orange-500 rounded-full animate-spin"></div>
+                                            <div className="absolute inset-center flex items-center justify-center">
+                                                <Sparkles className="w-6 h-6 text-orange-500 animate-pulse" />
+                                            </div>
+                                        </div>
+                                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                                            Compiling Knowledge Graph...
                                         </h3>
-                                        <p className="text-gray-600 mb-4">
-                                            This module is currently being created by our AI. The first section will appear shortly!
-                                        </p>
-                                        <p className="text-sm text-gray-500">
-                                            Feel free to explore other completed modules while you wait.
+                                        <p className="text-gray-500 dark:text-gray-400 max-w-sm text-center">
+                                            Our AI is synthesizing trusted sources to build Module {currentBlockNumber}. This takes about 30 seconds.
                                         </p>
                                     </div>
                                 ) : currentSubBlock ? (
@@ -600,6 +656,13 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
                                             courseId={courseId}
                                             blockNumber={currentBlockNumber}
                                             subBlockIndex={currentSubBlockIndex}
+                                            courseOutline={courseOutline}
+                                            currentBlockData={currentBlockData}
+                                            onNavigate={(blk, sub) => {
+                                                setCurrentBlockNumber(blk);
+                                                setCurrentSubBlockIndex(sub || 0);
+                                                setShowQuiz(false);
+                                            }}
                                             onEditRequest={editTrigger}
                                             onEditRequestHandled={() => setEditTrigger(0)}
                                             viewMode={viewMode}
@@ -630,9 +693,9 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
                             </div>
 
                             {/* Navigation */}
-                            <div className="flex justify-between items-center">
+                            <div className="flex justify-between items-center border-t border-gray-100 dark:border-white/10 pt-8 mt-12">
                                 <Button
-                                    variant="outline"
+                                    variant="secondary"
                                     onClick={handlePrevious}
                                     disabled={currentBlockNumber === 1 && currentSubBlockIndex === 0}
                                 >
@@ -649,6 +712,7 @@ const CourseViewer = ({ courseId, courseOutline, isTechnicalCourse = false, isOw
                     )}
                 </div>
                 )}
+             </div>
             </main>
 
             {/* Coach Panel */}

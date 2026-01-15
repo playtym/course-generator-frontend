@@ -1,35 +1,17 @@
-import { useState, useEffect } from 'react';
-import { getCompanies } from '../../services/landingPageService';
-
 const CompanyLogos = () => {
-  const [companies, setCompanies] = useState([]);
-
-  useEffect(() => {
-    setCompanies(getCompanies());
-  }, []);
-
   return (
-    <section className="bg-gray-950 py-16 px-4 sm:px-6 lg:px-8 border-y border-gray-900">
-      <div className="max-w-6xl mx-auto">
-        {/* Section header */}
-        <div className="text-center mb-12">
-          <h3 className="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-8">
-            Trusted by learners from
-          </h3>
-        </div>
-
-        {/* Company logos grid */}
-        <div className="flex flex-wrap justify-center items-center gap-8 lg:gap-12">
-          {companies.map((company, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-center min-w-[120px] h-12 px-6 bg-gray-900/50 border border-gray-800 rounded-xl hover:border-gray-700 transition-all group"
-            >
-              <span className="text-gray-400 font-semibold text-sm group-hover:text-gray-300 transition-colors">
-                {company}
-              </span>
-            </div>
-          ))}
+    <section className="py-10 overflow-hidden border-b border-white/5 bg-black">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p className="text-center text-xs font-semibold text-gray-400 uppercase tracking-[0.2em] mb-8">
+          Trusted by forward-thinking teams
+        </p>
+        <div className="flex justify-center gap-12 md:gap-20 items-center opacity-30 grayscale hover:opacity-100 transition-opacity duration-500">
+            {/* Simple Text Logos for the minimal look - replaced with real-sounding placeholders */}
+            <span className="text-xl font-bold text-white tracking-tighter">Notion</span>
+            <span className="text-xl font-bold text-white font-serif">Rippling</span>
+            <span className="text-xl font-bold text-white font-mono">Linear</span>
+            <span className="text-xl font-black text-white italic">Vercel</span>
+            <span className="text-xl font-bold text-white tracking-widest">Retool</span>
         </div>
       </div>
     </section>

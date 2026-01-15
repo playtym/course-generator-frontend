@@ -7,6 +7,7 @@ import Dashboard from './components/Dashboard';
 import CourseGenerator from './components/CourseGenerator';
 import CourseViewerPage from './components/CourseViewerPage';
 import MagicLinkVerify from './components/MagicLinkVerify';
+import StyleGuideDemo from './components/StyleGuideDemo';
 import { isAuthenticated } from './services/auth';
 import './App.css';
 
@@ -51,11 +52,13 @@ function App() {
           <Route
             path="/"
             element={
-              <PublicRoute>
-                <LandingPage />
-              </PublicRoute>
+              // Removed PublicRoute wrapper to allow authenticated users to see the landing page
+              <LandingPage />
             }
           />
+
+          {/* Style Guide Demo - Public for easy access */}
+          <Route path="/demo" element={<StyleGuideDemo />} />
 
           {/* Magic link verification - public route */}
           <Route
